@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Το Νησί</title>
+<meta name="claude:search" content="Link-in-bio website for an illustrated interactive Greek story series called Το Νησί. Visitors see a countdown to the next daily episode, vote in the day's decision, browse episodes and characters, track follower gifts, and businesses can ask on WhatsApp to appear in the story. Dark night-sea look with gold accents, like a story landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b161d;--bg2:#10222b;--card:#142a35;--ink:#eef2f1;--mut:#9fb3b8;--gold:#e8b23a;--red:#e5383b;--cream:#efe9dd;--line:#22414e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h2{font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:900;margin:0 0 10px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.gold{background:var(--gold);color:#14110a}.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;background:#05090c;overflow:hidden}
+.hero .bgi{position:absolute;inset:-4%;width:108%;height:108%;filter:brightness(.8) saturate(.85) hue-rotate(-8deg);animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .fl{position:absolute;inset:0;background:#dfe9ff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(11,22,29,0) 0%,rgba(11,22,29,0) 42%,rgba(11,22,29,.7) 62%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:36px}
+.hero h1{font-size:clamp(58px,15vw,150px);line-height:.9;font-weight:900;margin:0;letter-spacing:-.02em}
+.hero h1 b{color:var(--gold)}
+.hero p{font-size:clamp(16px,2.6vw,21px);max-width:34ch;margin:12px 0 18px;color:#e6ecea}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.cd{margin:6px 0 26px;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:14px 20px;background:rgba(10,20,26,.82);border:1px solid var(--line);border-radius:16px;padding:14px 18px;backdrop-filter:blur(6px)}
+.cd span{color:var(--mut);font-size:14px}
+.cd strong{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold)}
+</style>
+<header class="hero">
+  <svg class="bgi" viewBox="0 420 900 1192" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <image href="img/hero.jpg" width="900" height="1612"/>
+  </svg><canvas id="rain" aria-hidden="true"></canvas><div class="fl" id="fl" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>ΤΟ <b>ΝΗΣΙ</b></h1>
+    <p>Κέρδισες μια δωρεάν κρουαζιέρα. Ξύπνησες σε ένα νησί που δεν υπάρχει στον χάρτη. Κάθε μέρα, εσύ αποφασίζεις τι θα γίνει.</p>
+    <div class="row">
+      <a class="btn gold" href="https://www.instagram.com/o.tyxeros.gr/">Δες τη σειρά στο Instagram</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@o.tyxeros.gr">TikTok</a>
+    </div>
+  </div>
+</header>
+<div class="wrap"><div class="cd" aria-live="polite"><span>Επόμενο επεισόδιο σε</span><strong id="cd">--:--:--</strong><span id="cdn">ΜΕΡΑ 10</span></div></div>
+
+<style>
+.ach{padding:40px 0 10px}
+.ach h2{font-size:clamp(26px,5vw,36px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px}
+.stats div.big{grid-column:span 2;background:linear-gradient(135deg,#1c3440,#10222b);border-color:var(--gold)}
+.stats b{display:block;font-size:clamp(30px,6vw,48px);font-weight:900;line-height:1.05;color:var(--gold)}
+.stats div:not(.big) b{color:var(--ink);font-size:clamp(26px,5vw,38px)}
+.stats span{color:var(--mut);font-size:15px;line-height:1.4;display:block;margin-top:4px}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div.big{grid-column:span 2}}
+</style>
+<section class="ach"><div class="wrap">
+  <h2>Τι έχει πετύχει το προφίλ</h2>
+  <div class="stats">
+    <div class="big"><b>400.000+</b><span>προβολές σε όλα τα βίντεο του προφίλ</span></div>
+    <div class="half"><b>1.400+</b><span>followers</span></div>
+    <div class="half"><b>Κάθε μέρα</b><span>νέο επεισόδιο, και το κοινό αποφασίζει στα σχόλια τι θα γίνει</span></div>
+  </div>
+</div></section>
+
+<style>
+.promo{padding:28px 0 8px}
+.promo a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;background:linear-gradient(135deg,#1c3440,#10222b);border:2px solid var(--gold);border-radius:18px;padding:18px 20px}
+.promo .pi{width:52px;height:52px;border-radius:14px;background:var(--gold);color:#14110a;display:flex;align-items:center;justify-content:center;font-size:26px}
+.promo b{display:block;font-size:22px;font-weight:900;line-height:1.15}
+.promo p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}
+.promo .pr{margin-top:8px;font-size:15px;color:var(--ink)}.promo .pr strong{font-size:26px;color:var(--gold);font-weight:900}.promo .pr s{color:var(--mut);margin-left:6px}
+.promo .go{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#14110a;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+@media(max-width:520px){.promo a{grid-template-columns:auto minmax(0,1fr)}.promo .go{display:none}}
+</style>
+<div class="promo"><div class="wrap">
+  <a href="https://www.skool.com/ai-avatars-6935/about?ref=fcdac265279d4f1a886ccbac2140a0cc">
+    <div class="pi">▶</div>
+    <div><b>Πώς το φτιάχνω με AI</b><p>Μάθε να φτιάχνεις κι εσύ τέτοιες ιστορίες και AI βίντεο. Χωρίς κάμερα, χωρίς πρόσωπο.</p><div class="pr"><strong>$39</strong> /μήνα <s>$59</s></div></div>
+    <div class="go">→</div>
+  </a>
+</div></div>
+
+<style>
+.vote{background:var(--bg2)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px}
+.pick button{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left;transition:transform .15s,border-color .15s}
+.pick button:hover{transform:translateY(-2px)}
+.pick button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,178,58,.35)}
+.pick img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pick b{display:block;padding:12px 14px 2px;font-size:24px;font-weight:900}
+.pick small{display:block;padding:0 14px 14px;color:var(--mut);font-size:14px}
+.res{max-width:640px;margin-top:16px;background:var(--cream);color:#1b1b1b;border-radius:14px;padding:16px 18px;display:none}
+.res.on{display:block}
+.res p{margin:0 0 12px}
+.res .btn.ghost{background:#1b1b1b;color:#fff;border:0}
+</style>
+<section class="vote" id="vote">
+  <div class="wrap">
+    <h2>Ποιον εμπιστεύεσαι;</h2>
+    <p class="lead">Η απόφαση της ΜΕΡΑΣ 9. Ο ασύρματος είπε «μην εμπιστεύεσαι τη Δανάη». Η Δανάη είπε «ο Μιχάλης με έστειλε». Διάλεξε, και γράψ' το στα σχόλια. Ό,τι ψηφίσει η πλειοψηφία γίνεται στο επόμενο επεισόδιο.</p>
+    <div class="pick">
+      <button type="button" data-w="ΔΑΝΑΗ" aria-pressed="false"><img src="img/danai.jpg" alt="Η Δανάη με το φανάρι"><b>ΔΑΝΑΗ</b><small>Νοσηλεύτρια. Ήρθε με τη βάρκα.</small></button>
+      <button type="button" data-w="ΜΙΧΑΛΗΣ" aria-pressed="false"><img src="img/michalis.jpg" alt="Φωτογραφία του Μιχάλη με σκισμένο πρόσωπο"><b>ΜΙΧΑΛΗΣ</b><small>Η φωνή στον ασύρματο.</small></button>
+    </div>
+    <div class="res" id="res" aria-live="polite">
+      <p>Διάλεξες <strong id="rw"></strong>. Γράψε αυτή τη λέξη στα σχόλια της ΜΕΡΑΣ 9 για να μετρήσει η ψήφος σου.</p>
+      <div class="row"><button class="btn ghost" type="button" id="cp">Αντιγραφή λέξης</button><a class="btn gold" href="https://www.instagram.com/o.tyxeros.gr/">Πάω να ψηφίσω</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.eps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.eps a{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.eps img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.eps div{padding:10px 12px 14px}
+.eps b{display:block;font-weight:900}
+.eps span{color:var(--mut);font-size:14px;line-height:1.35;display:block}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section id="eps">
+  <div class="wrap">
+    <h2>Όλα τα επεισόδια</h2>
+    <p class="lead">Ξεκίνα από τη ΜΕΡΑ 1. Κάθε επεισόδιο διαρκεί λιγότερο από δύο λεπτά.</p>
+    <div class="eps" id="epl"></div>
+    <div class="nav"><button type="button" id="pv" aria-label="Προηγούμενα">‹</button><button type="button" id="nx" aria-label="Επόμενα">›</button></div>
+  </div>
+</section>
+
+<style>
+.chars{background:var(--bg2)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.cg div{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.cg img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cg b{display:block;padding:12px 14px 0;font-size:19px;font-weight:900}
+.cg i{font-style:normal;color:var(--gold);font-weight:800;font-size:14px;padding:0 14px}
+.cg p{margin:4px 14px 14px;color:var(--mut);font-size:14px;line-height:1.4}
+</style>
+<section class="chars" id="chars">
+  <div class="wrap">
+    <h2>Οι χαρακτήρες</h2>
+    <p class="lead">Ποιος λέει την αλήθεια; Ποιος ξέρει περισσότερα απ' όσα λέει;</p>
+    <div class="cg" id="cg"></div>
+  </div>
+</section>
+
+<style>
+.gifts .gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:720px}
+.gifts .g{background:var(--cream);color:#1b1b1b;border-radius:16px;padding:20px 12px;text-align:center}
+.gifts .g.lock{background:#1a1f26;color:#cfd6da;border:3px solid var(--gold)}
+.gifts .g b{display:block;font-size:22px;font-weight:900;margin-top:6px}
+.gifts .g span{font-size:14px;color:#7a6a45;font-weight:800}
+.gifts .g.lock span{color:var(--gold)}
+.gifts .ic{font-size:40px;line-height:1}
+.bar{max-width:720px;margin-top:22px;height:22px;border-radius:11px;background:#21323b;overflow:hidden}
+.bar i{display:block;height:100%;width:93.3%;background:var(--gold);border-radius:11px}
+.bl{max-width:720px;display:flex;justify-content:space-between;margin-top:8px;color:var(--mut);font-size:14px}
+.bl b{color:var(--ink)}
+</style>
+<section class="gifts" id="gifts">
+  <div class="wrap">
+    <h2>Δώρα του νησιού</h2>
+    <p class="lead">Κάθε φορά που φτάνουμε έναν στόχο σε followers, κάτι καλό συμβαίνει μέσα στην ιστορία. Το επόμενο δεν το ξέρει κανείς.</p>
+    <div class="gg">
+      <div class="g"><div class="ic">🔥</div><b>ΦΩΤΙΑ</b><span>500 · ✓ ΕΧΟΥΜΕ</span></div>
+      <div class="g"><div class="ic">🔦</div><b>ΦΑΚΟΣ</b><span>1.000 · ✓ ΕΧΟΥΜΕ</span></div>
+      <div class="g lock"><div class="ic">🔒</div><b>???</b><span>1.500</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="1.400 από 1.500 followers"><i></i></div>
+    <div class="bl"><span><b>1.400</b> / 1.500</span><span>Λείπουν 100</span></div>
+    <p style="margin-top:20px"><a class="btn gold" href="https://www.instagram.com/o.tyxeros.gr/">Κάνε follow και βοήθησε</a></p>
+  </div>
+</section>
+
+<style>
+.biz{background:var(--cream);color:#16130d}
+.biz .lead{color:#4a4436}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 26px}
+.steps div{background:#fff;border-radius:16px;padding:18px}
+.steps b{display:flex;width:36px;height:36px;border-radius:50%;background:#16130d;color:var(--gold);align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+.steps p{margin:0;font-size:15px;line-height:1.45}
+.wa{background:#25d366;color:#05230f}
+.num{margin-top:10px;font-size:14px;color:#4a4436}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="biz" id="biz">
+  <div class="wrap">
+    <h2>Η επιχείρησή σου μέσα στο νησί</h2>
+    <p class="lead">Το μαγαζί σου, το προϊόν σου ή το brand σου μπορεί να γίνει κομμάτι της ιστορίας: ένα αντικείμενο που βρίσκουν οι ήρωες, ένα όνομα σε μια βάρκα, μια ανάμνηση από την Αθήνα. Χιλιάδες θεατές το βλέπουν και το συζητάνε στα σχόλια.</p>
+    <div class="steps">
+      <div><b>1</b><p>Μου στέλνεις μήνυμα στο WhatsApp με το όνομα και το είδος της επιχείρησής σου.</p></div>
+      <div><b>2</b><p>Σου προτείνω πώς θα μπει μέσα στο επεισόδιο, ώστε να ταιριάζει φυσικά με την ιστορία.</p></div>
+      <div><b>3</b><p>Ανεβαίνει το επεισόδιο στο Instagram και το TikTok, με την επιχείρησή σου μέσα.</p></div>
+    </div>
+    <a class="btn wa" href="https://wa.me/306971785489?text=%CE%93%CE%B5%CE%B9%CE%B1%21%20%CE%98%CE%AD%CE%BB%CF%89%20%CE%B7%20%CE%B5%CF%80%CE%B9%CF%87%CE%B5%CE%AF%CF%81%CE%B7%CF%83%CE%AE%20%CE%BC%CE%BF%CF%85%20%CE%BD%CE%B1%20%CE%BC%CF%80%CE%B5%CE%B9%20%CF%83%CF%84%CE%BF%20%CE%9D%CE%B7%CF%83%CE%AF.">Μίλα μου στο WhatsApp</a>
+  </div>
+</section>
+
+<style>
+footer{padding:36px 0 48px;color:var(--mut);font-size:14px}
+footer .row{margin-bottom:14px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="row"><a class="btn ghost" href="https://www.instagram.com/o.tyxeros.gr/">Instagram</a><a class="btn ghost" href="https://www.tiktok.com/@o.tyxeros.gr">TikTok</a></div>
+    Το Νησί · μια ιστορία από το @o.tyxeros.gr
+  </div>
+</footer>
+
+<script>
+{
+const EPS=[
+ ["Φτάνει για έναν","Ξυπνάς στο νησί. Μισό μπουκάλι νερό κι ένα παιδί που διψάει."],
+ ["Δεν είστε μόνοι","Ο Αλέξης, ένας αναπτήρας με το 7 και ένα φως στον λόφο."],
+ ["Ποια είναι;","Η Κυρά Φρόσω, η πηγή και ένα παλιό εισιτήριο Νο 3."],
+ ["Είναι του μπαμπά μου","Μια βάρκα του πλοίου «ΜΟΙΡΑ» στα βράχια."],
+ ["Ο λόγος που είσαι εδώ","Ένας χάρτης, μια λίστα, το 7 κυκλωμένο."],
+ ["Είναι ο μπαμπάς του;","Ο Λευτέρης και ένα πλοίο χωρίς φώτα."],
+ ["Ήρθαν","Η σιδερένια πόρτα και τρία σήματα στο σκοτάδι."],
+ ["Ο Μιχάλης με έστειλε","Η Δανάη και ένα παλιό κλειδί."],
+ ["Ποιος είναι;","Το εργαστήριο και 12 φωτογραφίες στον τοίχο."]
+];
+const ig="https://www.instagram.com/o.tyxeros.gr/";
+document.getElementById("epl").innerHTML=EPS.map((e,i)=>`<a href="${ig}"><img src="img/ep${i+1}.jpg" alt="Εξώφυλλο ΜΕΡΑΣ ${i+1}" loading="lazy"><div><b>ΜΕΡΑ ${i+1} · ${e[0]}</b><span>${e[1]}</span></div></a>`).join("");
+const sc=document.getElementById("epl"),step=()=>sc.firstElementChild.getBoundingClientRect().width+14;
+document.getElementById("pv").onclick=()=>sc.scrollBy({left:-step()*2,behavior:"smooth"});
+document.getElementById("nx").onclick=()=>sc.scrollBy({left:step()*2,behavior:"smooth"});
+sc.tabIndex=0;sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight")sc.scrollBy({left:step()});if(e.key==="ArrowLeft")sc.scrollBy({left:-step()})});
+
+const CH=[
+ ["esy","ΕΣΥ","25 · Νο 7","Ένας απλός 25άρης από την Αθήνα. Κάποιος τον φωτογράφιζε κρυφά."],
+ ["alexis","Αλέξης","10","Ψάχνει τον μπαμπά του. Έχει πάντα μαζί του τον Φρίξο."],
+ ["froso","Κυρά Φρόσω","72 · Νο 3","Από την Κρήτη. Λέει πέντε μέρες. Η καλύβα της λέει χρόνια."],
+ ["lefteris","Λευτέρης","45","Ψαράς από την Κάλυμνο. Δεν ήταν ποτέ στη «ΜΟΙΡΑ»."],
+ ["danai","Δανάη","30","Νοσηλεύτρια. «Ο Μιχάλης με έστειλε.»"],
+ ["michalis","Μιχάλης","???","Ο μπαμπάς του Αλέξη. Κανείς δεν έχει δει το πρόσωπό του."],
+ ["frixos","Φρίξος","γάτος","Τα έχει δει όλα. Δεν λέει τίποτα."]
+];
+document.getElementById("cg").innerHTML=CH.map(c=>`<div><img src="img/${c[0]}.jpg" alt="${c[1]}" loading="lazy"><b>${c[1]}</b><i>${c[2]}</i><p>${c[3]}</p></div>`).join("");
+
+const btns=[...document.querySelectorAll(".pick button")],res=document.getElementById("res"),rw=document.getElementById("rw");
+let pick="";
+try{pick=localStorage.getItem("nisi-vote-9")||""}catch(e){}
+const show=w=>{btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.w===w)));if(w){rw.textContent=w;res.classList.add("on")}};
+show(pick);
+btns.forEach(b=>b.onclick=()=>{pick=b.dataset.w;try{localStorage.setItem("nisi-vote-9",pick)}catch(e){}show(pick)});
+document.getElementById("cp").onclick=async e=>{try{await navigator.clipboard.writeText(pick);e.target.textContent="Αντιγράφηκε ✓"}catch(err){e.target.textContent=pick}};
+
+const cd=document.getElementById("cd");
+const athens=()=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g("hour")*3600+g("minute")*60+g("second")};
+const tick=()=>{let left=18*3600-athens();if(left<=0)left+=86400;const h=Math.floor(left/3600),m=Math.floor(left%3600/60),s=left%60;cd.textContent=[h,m,s].map(n=>String(n).padStart(2,"0")).join(":")};
+tick();setInterval(tick,1000);
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv=document.getElementById("rain"),cx=cv.getContext("2d"),fl=document.getElementById("fl");
+let W=0,H=0,drops=[];
+const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);drops=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W*1.3,y:Math.random()*H,l:10+Math.random()*18,v:9+Math.random()*9,a:.15+Math.random()*.35}))};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const draw=()=>{cx.clearRect(0,0,W,H);cx.lineWidth=1.1;for(const d of drops){cx.strokeStyle=`rgba(200,220,235,${d.a})`;cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.28,d.y+d.l);cx.stroke();d.y+=d.v;d.x-=d.v*.28;if(d.y>H){d.y=-20;d.x=Math.random()*W*1.3}}requestAnimationFrame(draw)};
+if(!reduce){draw();
+ const bolt=()=>{fl.animate([{opacity:0},{opacity:.55},{opacity:.05},{opacity:.35},{opacity:0}],{duration:650,easing:"ease-out"});setTimeout(bolt,7000+Math.random()*9000)};setTimeout(bolt,3500);}
+else{for(const d of drops){cx.strokeStyle=`rgba(200,220,235,${d.a})`;cx.beginPath();cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.28,d.y+d.l);cx.stroke()}}
+}
+</script>
+</body>
+</html>
